@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victoria Slabs - Quote Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --light: #ecf0f1;
+            --border: #bdc3c7;
+            --text: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+        }
+
+        .section h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--accent);
+            color: white;
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-secondary:hover {
+            background: #95a5a6;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 80px 80px 60px;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .item-row input,
+        .item-row select {
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .item-row .item-total {
+            font-weight: 600;
+            color: var(--secondary);
+            text-align: right;
+            padding: 8px;
+            background: #f0f7ff;
+            border-radius: 4px;
+        }
+
+        .totals-card {
+            background: white;
+            border: 3px solid var(--secondary);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .total-row.label {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .total-row.amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .total-row.grand {
+            border-top: 3px solid var(--secondary);
+            padding-top: 12px;
+            margin-top: 12px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        .divider {
+            width: 100%;
+            height: 2px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .preset-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .preset-btn {
+            padding: 10px;
+            background: white;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+
+        .preset-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .saved-quotes {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .quote-item {
+            background: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-left: 4px solid var(--secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quote-item small {
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+
+        .quote-item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .quote-item-actions button {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 30px;
+            color: #95a5a6;
+            font-size: 14px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .action-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏗️ Victoria Slabs</h1>
+            <p>Professional Quote Calculator</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Left Column: Quote Details -->
+            <div>
+                <div class="section">
+                    <h2>Quote Details</h2>
+
+                    <div class="form-group">
+                        <label>Quote Number</label>
+                        <input type="text" id="quoteNumber" placeholder="e.g., Q-001">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="quoteDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Valid Until</label>
+                            <input type="date" id="validUntil">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Client Name</label>
+                        <input type="text" id="clientName" placeholder="Enter client name">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="clientPhone" placeholder="0XXX XXX XXX">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="clientEmail" placeholder="client@email.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job Address</label>
+                        <input type="text" id="jobAddress" placeholder="Enter job address">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job Description</label>
+                        <textarea id="jobDescription" placeholder="Describe the job details..." rows="3"></textarea>
+                    </div>
+                </div>
+
+                <div class="section" style="margin-top: 20px;">
+                    <h2>Notes & Terms</h2>
+                    <div class="form-group">
+                        <label>Additional Notes</label>
+                        <textarea id="notes" placeholder="Add payment terms, conditions, or special notes..." rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Items & Totals -->
+            <div>
+                <div class="section">
+                    <h2>Quote Items</h2>
+
+                    <div class="form-group">
+                        <label>Quick Add Preset Items</label>
+                        <div class="preset-items">
+                            <button class="preset-btn" onclick="addPresetItem('Concrete Slab')">Concrete Slab</button>
+                            <button class="preset-btn" onclick="addPresetItem('Pads')">Pads</button>
+                            <button class="preset-btn" onclick="addPresetItem('Reinforced Slab')">Reinforced Slab</button>
+                            <button class="preset-btn" onclick="addPresetItem('Labour')">Labour</button>
+                            <button class="preset-btn" onclick="addPresetItem('Materials')">Materials</button>
+                        </div>
+                    </div>
+
+                    <div id="itemsContainer"></div>
+
+                    <button class="btn-primary" onclick="addItem()" style="width: 100%; margin-top: 15px;">+ Add Item</button>
+                </div>
+
+                <div class="totals-card">
+                    <div class="total-row label">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="total-row label">
+                        <span>GST (10%)</span>
+                        <span id="gst">$0.00</span>
+                    </div>
+                    <div class="total-row grand">
+                        <span>TOTAL</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="action-buttons">
+                    <button class="btn-success" onclick="saveQuote()">💾 Save Quote</button>
+                    <button class="btn-secondary" onclick="printQuote()">🖨️ Print</button>
+                    <button class="btn-secondary" onclick="downloadCSV()">📊 CSV</button>
+                    <button class="btn-danger" onclick="clearForm()">🗑️ Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Quotes Section -->
+        <div style="padding: 40px; background: var(--light);">
+            <h2 style="margin-bottom: 20px; color: var(--primary); border-bottom: 3px solid var(--secondary); padding-bottom: 10px;">
+                📋 Saved Quotes
+            </h2>
+            <div id="savedQuotesContainer" class="saved-quotes">
+                <div class="no-data">No saved quotes yet. Create and save your first quote!</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

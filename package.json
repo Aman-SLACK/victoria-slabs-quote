@@ -1,0 +1,22 @@
+{
+  "name": "victoria-slabs-quote",
+  "version": "1.0.0",
+  "description": "Professional quote calculator for Victoria Slabs construction business",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Open index.html in your browser'"
+  },
+  "keywords": [
+    "quote",
+    "calculator",
+    "construction",
+    "victoria",
+    "slabs"
+  ],
+  "author": "Aman-SLACK",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aman-SLACK/victoria-slabs-quote"
+  }
+}
